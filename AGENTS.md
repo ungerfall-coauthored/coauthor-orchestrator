@@ -18,10 +18,13 @@ to a separate subagent. It reports blockers rather than bypassing protections.
 ## Validation and release gates
 
 Follow the skill's **Integration and release gates** before any push, PR, or
-merge affecting external-service behavior. Relevant live tests must exercise
-the actual application client and pass; offline-only CI, skipped tests, missing
-credentials, or unconfigured deployments do not satisfy this requirement.
-Keep blocked work local. Verify hosted configuration before an automatic
+merge affecting external-service behavior. Relevant live tests must be automated
+and non-interactive, exercise the actual application client, and pass. A
+representative test account can be used without requiring production credentials
+or production test messages. Accept the user's direct confirmation of external
+registration or setup. Offline-only CI, skipped tests, missing credentials, or
+unconfigured deployments do not satisfy this requirement. Keep blocked work
+local. Verify hosted prerequisites relevant to the change before an automatic
 release, and honor publication/deployment holds until explicit release approval.
 
 ## Canonical config

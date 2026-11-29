@@ -41,19 +41,33 @@ Run GenAI work on **`ungerfall-coauthored`** forks only.
 
 Before pushing, opening a PR, or merging changes to external-service behavior
 (including providers, models, endpoints, authentication, SDK contracts, and
-configuration), run the relevant live integration tests against the intended
-service and deployment. Exercise the actual application client, request
-serialization, authentication, response parsing, and configured timeout, not
-only an ad hoc HTTP probe. Add a focused integration test if none covers the
-changed path. Offline tests, mocks, a successful build, and green CI that
-excludes integration tests are not substitutes.
+configuration), run relevant **automated, non-interactive** live integration
+tests against the intended service. Exercise the actual application client,
+request serialization, authentication, response parsing, and configured
+timeout, not only an ad hoc HTTP probe. Add a focused automated integration
+test if none covers the changed path. Tests must not require a person to send
+messages, press buttons, approve prompts, or otherwise participate while they
+run; use dedicated test accounts, supported automation, and isolated fixtures.
+Manual exploratory checks are optional and cannot be required for a PR.
+
+A dedicated test account or deployment may provide the live evidence when it
+exercises the same service contract and changed application path. Do not demand
+production credentials, production test messages, or a duplicate live test
+against the production account solely because the test account is separate.
+Identify any production-specific prerequisites separately; do not claim they
+were verified by a test account. Accept a user's direct confirmation that they
+completed an external registration or setup as evidence of that prerequisite;
+do not demand credentials or independent proof merely to reconfirm it. Offline
+tests, mocks, a successful build, and green CI that excludes integration tests
+are not substitutes for live tests.
 
 Missing credentials, unprovisioned deployments, incomplete configuration,
 unavailable services, and skipped or unexecuted tests are **blockers**, not
 permission to publish and test later. Keep the work local and report what is
-needed. Request configuration through private local settings or the service's
-secret store, never secret values in chat. Generic trust or autonomous mode
-does not waive this gate.
+needed. Use existing private settings or the service's secret store, never
+request secret values in chat. If an automated live test cannot be run, report
+the precise blocker instead of substituting a human-interactive test or
+claiming success. Generic trust or autonomous mode does not waive this gate.
 
 Record the test command, executed/passed counts, and tested commit or exact
 local diff without exposing secrets. Evidence must cover the final integration
@@ -61,12 +75,16 @@ code; rerun affected tests after behavior or configuration changes. A reviewer
 must verify this evidence independently of ordinary CI status and block merge
 if it is missing, stale, failing, or entirely skipped.
 
-Treat merges and pushes that trigger deployment as releases. Verify required
-settings on the **hosted target** before releasing; local configuration alone
-does not prove hosted readiness. A user's publication/deployment hold overrides
-autonomous landing. Do not push, merge, dispatch or rerun a release workflow,
-or re-enable automatic deployment while that hold applies. Passing tests or
-receiving credentials does not lift an explicit hold; wait for release approval.
+Treat merges and pushes that trigger deployment as releases. Verify settings
+and prerequisites actually required by the change on the **hosted target**
+before releasing; local configuration alone does not prove hosted readiness.
+Use applicable existing deployment checks and health evidence when sufficient;
+accept a user's direct confirmation of their external setup, and do not request
+access to unrelated settings or secrets. A user's
+publication/deployment hold overrides autonomous landing. Do not push, merge,
+dispatch or rerun a release workflow, or re-enable automatic deployment while
+that hold applies. Passing tests or receiving credentials does not lift an
+explicit hold; wait for release approval.
 
 ## PR review and merge
 

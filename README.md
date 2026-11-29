@@ -16,6 +16,8 @@ For each PR opened by `/coauthor`, a separate subagent reviews and fixes it,
 then merges it into the fork after checks and repository requirements pass.
 Unavailable subagents, required human approvals, credentials, or failed checks
 are reported as blockers; upstream is never modified.
+Required live integration tests are automated and non-interactive; dedicated
+test accounts may exercise the same service contract without production tests.
 
 ## Scripts
 
@@ -29,13 +31,13 @@ are reported as blockers; upstream is never modified.
 
 Tracked forks: [forks.yaml](forks.yaml)
 
-## Publish orchestrator (one-time)
-
 ## Upstream repository catalog
 
 Browse all public `Ungerfall` repositories and their short descriptions in the
 [upstream repository catalog](upstream-repositories.md). The coauthor workflow
 uses it to resolve an omitted or unclear target repo.
+
+## Publish orchestrator (one-time)
 
 If `gh repo create` returns **403**, refresh the coauthor token ([docs/github-token-scopes.md](docs/github-token-scopes.md)), create an empty **`coauthor-orchestrator`** repo on GitHub, then:
 
