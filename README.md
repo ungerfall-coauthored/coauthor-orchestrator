@@ -31,6 +31,12 @@ Tracked forks: [forks.yaml](forks.yaml)
 
 ## Publish orchestrator (one-time)
 
+## Upstream repository catalog
+
+Browse all public `Ungerfall` repositories and their short descriptions in the
+[upstream repository catalog](upstream-repositories.md). The coauthor workflow
+uses it to resolve an omitted or unclear target repo.
+
 If `gh repo create` returns **403**, refresh the coauthor token ([docs/github-token-scopes.md](docs/github-token-scopes.md)), create an empty **`coauthor-orchestrator`** repo on GitHub, then:
 
 ```bash

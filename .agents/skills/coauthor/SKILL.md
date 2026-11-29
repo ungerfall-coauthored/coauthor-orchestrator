@@ -26,7 +26,10 @@ Run GenAI work on **`ungerfall-coauthored`** forks only.
 
 ## Workflow
 
-1. **Parse** repo → upstream `Ungerfall/<name>` (default owner from config).
+1. **Resolve** repo → upstream `Ungerfall/<name>` (default owner from config).
+   If `<repo>` is omitted or ambiguous, consult the [upstream repository
+   catalog](../../../upstream-repositories.md) and choose a match only when the
+   intent clearly identifies one; otherwise ask the user.
 2. **Ensure fork:** run [scripts/ensure-fork.sh](../../../scripts/ensure-fork.sh) `<name>`.
 3. **Sandbox cwd:** `../sandboxes/<name>/` relative to orchestrator root.
 4. **First work:** if [forks.yaml](../../../forks.yaml) lacks `agentic_bootstrapped: true` for this fork, create `coauthor/bootstrap-agentic` from the fork's current default branch, run [scripts/bootstrap-agentic.sh](../../../scripts/bootstrap-agentic.sh), commit, run preflight, push to the fork, and update `forks.yaml`. Include this bootstrap commit in the task PR if it is not already on the default branch. Do not mark the fork bootstrapped before a successful push.
