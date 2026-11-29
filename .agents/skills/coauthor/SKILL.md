@@ -34,7 +34,7 @@ Run GenAI work on **`ungerfall-coauthored`** forks only.
 3. **Sandbox cwd:** `../sandboxes/<name>/` relative to orchestrator root.
 4. **First work:** if [forks.yaml](../../../forks.yaml) lacks `agentic_bootstrapped: true` for this fork, create `coauthor/bootstrap-agentic` from the fork's current default branch, run [scripts/bootstrap-agentic.sh](../../../scripts/bootstrap-agentic.sh), commit, run preflight, push to the fork, and update `forks.yaml`. Include this bootstrap commit in the task PR if it is not already on the default branch. Do not mark the fork bootstrapped before a successful push.
 5. **Task:** start `coauthor/<slug-from-intent>` from the current fork default branch, including any unmerged bootstrap commit. Implement `<intent>`, satisfy **Integration and release gates** below, commit, run preflight, and push to the fork only. Preserve existing work and do not overwrite branches.
-6. **PR and landing:** open a PR in the fork against its default branch, then follow **PR review and merge** below. This applies to every PR opened during the invocation, including a copied PR or bootstrap PR, not only the main task PR. Complete each PR's review and merge before opening the next one; when another task branch depends on a merged PR, base it on the updated fork branch.
+6. **PR and landing:** open a PR in the fork against its default branch. Check that the title and description accurately and unambiguously describe the change, then follow **PR review and merge** below. This applies to every PR opened during the invocation, including a copied PR or bootstrap PR, not only the main task PR. Complete each PR's review and merge before opening the next one; when another task branch depends on a merged PR, base it on the updated fork branch.
 7. **Update** [forks.yaml](../../../forks.yaml) with the final task branch, its final reviewed head commit, task summary, and timestamp. Report the PR URL and verified merge commit, or the exact blocker if it could not be merged.
 
 ## Integration and release gates
@@ -87,8 +87,13 @@ Instruct the subagent to:
 1. Verify the active GitHub identity, fork repository, PR base and head, and
    sandbox remotes. Review the complete PR diff against its current base,
    including correctness, regressions, relevant security concerns, tests, and
-   any applicable repository instructions. Use the applicable merge or stack
-   skill before merging.
+   any applicable repository instructions. Review the PR title, description,
+   and commit messages against the diff and task intent for accuracy and
+   ambiguity. Titles must identify the subject and change clearly on their own,
+   since automated release notes may use titles without descriptions. Correct
+   misleading PR metadata before merge; clarify inaccurate commit messages in
+   the PR description without rewriting history unless explicitly approved.
+   Use the applicable merge or stack skill before merging.
 2. Fix actionable findings on the PR branch, preserving unrelated work. Run
    appropriate tests and checks, commit fixes with required trailers, run
    preflight, and push only to the fork. Re-review the final diff and repeat
