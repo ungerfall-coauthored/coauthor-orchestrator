@@ -70,10 +70,4 @@ if [[ ! -f "$SANDBOX/.github/copilot-instructions.md" ]]; then
   echo "added .github/copilot-instructions.md"
 fi
 
-if [[ ! -f "$SANDBOX/CLAUDE.md" ]]; then
-  printf '%s\n' 'Read AGENTS.md and .agents/rules/*.md before making changes.' \
-    > "$SANDBOX/CLAUDE.md"
-  echo "added CLAUDE.md"
-fi
-
 echo "bootstrap-agentic done (review git status in sandbox)"

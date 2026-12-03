@@ -42,10 +42,10 @@ class BootstrapAgenticTests(unittest.TestCase):
         )
         self.assertTrue((self.sandbox / ".agents" / "skills").is_dir())
         self.assertFalse((self.sandbox / "agent").exists())
+        self.assertFalse((self.sandbox / "CLAUDE.md").exists())
         for entrypoint, reference in (
             ("AGENTS.md", rule),
             (".github/copilot-instructions.md", rule),
-            ("CLAUDE.md", ".agents/rules/*.md"),
         ):
             with self.subTest(entrypoint=entrypoint):
                 self.assertIn(reference, (self.sandbox / entrypoint).read_text())

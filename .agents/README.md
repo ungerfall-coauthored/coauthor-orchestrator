@@ -24,7 +24,7 @@ Or add `.agents/skills` to your user skill path in Cursor settings.
 
 ## Claude Code
 
-Create `CLAUDE.md` at repo root (optional):
+Only if explicitly requested for Claude Code, create `CLAUDE.md` at repo root:
 
 ```markdown
 Read AGENTS.md and follow .agents/rules/*.md before making changes.

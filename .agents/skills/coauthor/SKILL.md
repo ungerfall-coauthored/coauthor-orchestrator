@@ -144,11 +144,13 @@ orchestrator scaffolds in `.agents/templates/`. Keep `AGENTS.md` and any
 tool-specific instruction entrypoints at their supported locations.
 `.agents/rules/` is a storage convention, not an automatic discovery path;
 reference its policies explicitly from those entrypoints.
+Do not create `CLAUDE.md` unless explicitly requested; preserve existing
+Claude-specific instructions.
 
 When touching an older bootstrapped fork, migrate the coauthor-owned
 `agent/rules/coauthor-isolation.md` to `.agents/rules/coauthor-isolation.md`
-and update its references in `AGENTS.md`, `CLAUDE.md`, and
-`.github/copilot-instructions.md`. Preserve policy text and unrelated/custom
+and update its references in existing `AGENTS.md`, `CLAUDE.md`, and
+`.github/copilot-instructions.md` files. Preserve policy text and unrelated/custom
 files; if the destination already exists, reconcile it without overwriting
 either version blindly. Do not remove unrelated files from `agent/`.
 

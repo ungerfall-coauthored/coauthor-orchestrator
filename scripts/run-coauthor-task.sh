@@ -27,7 +27,7 @@ fi
 if [[ "$BOOTSTRAPPED" != "true" || "$MODE" == "--bootstrap-only" ]]; then
   "$SCRIPT_DIR/bootstrap-agentic.sh" "$SANDBOX"
   git -C "$SANDBOX" checkout -B coauthor/bootstrap-agentic 2>/dev/null || git -C "$SANDBOX" checkout coauthor/bootstrap-agentic
-  git -C "$SANDBOX" add AGENTS.md agent .github/copilot-instructions.md CLAUDE.md 2>/dev/null || true
+  git -C "$SANDBOX" add AGENTS.md .agents/rules/coauthor-isolation.md .github/copilot-instructions.md
   if ! git -C "$SANDBOX" diff --cached --quiet; then
     git -C "$SANDBOX" commit -m "chore(agent): initial agent instructions for sandbox"
     "$SCRIPT_DIR/preflight.sh" "$SANDBOX"
